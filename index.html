@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Simple Text Editor</title>
+
+  <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+      <div>
+        <h2>Simple Text Editor</h2>
+        <p id="fileName">Untitled</p>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="shortcut-info">
+        
+        </div>
+
+        <!-- DARK MODE BUTTON -->
+
+        <button id="themeToggle"
+                onclick="toggleTheme()">
+          🌙
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- TAB BAR -->
+
+    <div class="tab-bar"
+         id="tabBar">
+
+      <div class="tab active"
+           data-id="1">
+
+        <span class="tab-name">
+          Untitled
+        </span>
+
+        <button class="close-tab">
+          ×
+        </button>
+
+      </div>
+
+      <button class="add-tab"
+              onclick="createNewTab()">
+        +
+      </button>
+
+    </div>
+
+    <!-- MENU BAR -->
+
+    <div class="menubar">
+
+      <!-- FILE -->
+
+      <div class="menu-group">
+
+        <button class="menu-btn"
+                data-menu="fileMenu">
+          File
+        </button>
+
+        <div class="menu-panel"
+             id="fileMenu">
+
+          <button class="menu-item"
+                  onclick="newFile()">
+
+            <span>New</span>
+            <small>Ctrl + N</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="openFile()">
+
+            <span>Open</span>
+            <small>Ctrl + O</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="saveFile()">
+
+            <span>Save</span>
+            <small>Ctrl + S</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="saveAsFile()">
+
+            <span>Save As</span>
+            <small>Ctrl + Shift + S</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="closeFile()">
+
+            <span>Close</span>
+            <small>Ctrl + W</small>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- EDIT -->
+
+      <div class="menu-group">
+
+        <button class="menu-btn"
+                data-menu="editMenu">
+          Edit
+        </button>
+
+        <div class="menu-panel"
+             id="editMenu">
+
+          <button class="menu-item"
+                  onclick="cutText()">
+
+            <span>Cut</span>
+            <small>Ctrl + X</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="copyText()">
+
+            <span>Copy</span>
+            <small>Ctrl + C</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="pasteText()">
+
+            <span>Paste</span>
+            <small>Ctrl + V</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="undoAction()">
+
+            <span>Undo</span>
+            <small>Ctrl + Z</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="redoAction()">
+
+            <span>Redo</span>
+            <small>Ctrl + Y</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="selectAllText()">
+
+            <span>Select All</span>
+            <small>Ctrl + A</small>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- VIEW -->
+
+      <div class="menu-group">
+
+        <button class="menu-btn"
+                data-menu="viewMenu">
+          View
+        </button>
+
+        <div class="menu-panel"
+             id="viewMenu">
+
+          <button class="menu-item"
+                  onclick="zoomIn()">
+
+            <span>Zoom In</span>
+            <small>Ctrl + +</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="zoomOut()">
+
+            <span>Zoom Out</span>
+            <small>Ctrl + -</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="resetZoom()">
+
+            <span>Reset Zoom</span>
+            <small>Ctrl + 0</small>
+
+          </button>
+
+          <button class="menu-item"
+                  onclick="toggleStatusBar()">
+
+            <span>Status Bar</span>
+            <small>Alt + S</small>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TOOLBAR -->
+
+    <div class="toolbar">
+
+      <select onchange="formatFontFamily(this.value)">
+
+        <option value="Arial">Arial</option>
+        <option value="Calibri">Calibri</option>
+        <option value="Verdana">Verdana</option>
+        <option value="Georgia">Georgia</option>
+
+      </select>
+
+      <select onchange="formatFontSize(this.value)">
+
+        <option value="1">10</option>
+        <option value="2">13</option>
+        <option value="3">16</option>
+        <option value="4">18</option>
+        <option value="5">24</option>
+
+      </select>
+
+      <button onclick="formatBold()">
+        <b>B</b>
+      </button>
+
+      <button onclick="formatItalic()">
+        <i>I</i>
+      </button>
+
+      <button onclick="formatUnderline()">
+        <u>U</u>
+      </button>
+
+      <button onclick="alignText('left')">
+        Left
+      </button>
+
+      <button onclick="alignText('center')">
+        Center
+      </button>
+
+      <button onclick="alignText('right')">
+        Right
+      </button>
+
+      <!-- TABLE -->
+
+      <div class="table-wrapper">
+
+        <button id="tableBtn">
+          Insert Table
+        </button>
+
+        <div class="table-picker"
+             id="tablePicker">
+
+          <div class="table-grid"
+               id="tableGrid"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- EDITOR -->
+
+    <div class="editor-container">
+
+      <div id="editor"
+           contenteditable="true"></div>
+
+    </div>
+
+    <!-- STATUS BAR -->
+
+    <div class="statusbar"
+         id="statusBar">
+
+      <div id="statusText">
+        Ready
+      </div>
+
+      <div>
+        Words:
+        <span id="wordCount">0</span>
+      </div>
+
+      <div>
+        Characters:
+        <span id="charCount">0</span>
+      </div>
+
+      <div>
+        Zoom:
+        <span id="zoomStatus">100%</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <input type="file"
+         id="fileInput"
+         hidden>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
